@@ -40,6 +40,11 @@ sourceSets {
         runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
     }
 
+    api {
+        java.srcDirs = ['src/api/java']
+        resources.srcDirs = ['src/api/resources']
+    }
+
     test {
         java.srcDirs = ['src/main/test/java']
         resources.srcDirs = ['src/main/test/resources']
@@ -47,6 +52,13 @@ sourceSets {
             sourceSets.client.output + sourceSets.server.output
         runtimeClasspath += sourceSets.client.runtimeClasspath + sourceSets.server.runtimeClasspath +
             sourceSets.client.output + sourceSets.server.output
+    }
+
+    apiTest {
+        java.srcDirs = ['src/api/test/java']
+        resources.srcDirs = ['src/api/test/resources']
+        compileClasspath += sourceSets.api.output
+        runtimeClasspath += sourceSets.api.output
     }
     gameTest {
         java.srcDirs = ['src/main/gametest/java']
@@ -66,6 +78,7 @@ configurations {
     serverImplementation.extendsFrom implementation, serverSide
 
     gameTestImplementation.extendsFrom serverImplementation
+    apiTestImplementation.extendsFrom apiImplementation
 
     clientAnnotationProcessor.extendsFrom annotationProcessor
     serverAnnotationProcessor.extendsFrom annotationProcessor
@@ -276,6 +289,14 @@ dependencies {
 
     // ply reader
     serverSide 'org.smurn:jply:0.2.1@jar'
+
+    def springBom = platform('org.springframework.boot:spring-boot-dependencies:4.2.0')
+
+    apiImplementation springBom
+    apiImplementation 'org.springframework.boot:spring-boot-starter'
+
+    apiTestImplementation 'org.springframework.boot:spring-boot-starter-test'
+    apiTestRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
@@ -290,8 +311,17 @@ tasks.named('test', Test) {
     doFirst { workDir.mkdirs() }
 }
 
+def apiTest = tasks.register('apiTest', Test) {
+    description = 'Runs the unit tests of the api source set.'
+    group = 'verification'
+    testClassesDirs = sourceSets.apiTest.output.classesDirs
+    classpath = sourceSets.apiTest.runtimeClasspath
+    useJUnitPlatform()
+    testLogging { events 'passed', 'skipped', 'failed' }
+}
+
 tasks.named('check') {
-    dependsOn 'gameTestClasses'
+    dependsOn 'gameTestClasses', apiTest
 }
 
 def replaceProperties = [
