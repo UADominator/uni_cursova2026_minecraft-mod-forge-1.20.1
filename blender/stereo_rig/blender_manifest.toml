@@ -1,0 +1,17 @@
+schema_version = "1.0.0"
+
+id = "stereo_rig"
+version = "1.0.0"
+name = "Stereo Rig"
+tagline = "Simulate a stereo camera and send photo pairs to the API"
+maintainer = "dominator"
+type = "add-on"
+
+# new materials have a node tree only since 5.0
+blender_version_min = "5.0.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+
+[permissions]
+network = "Send rendered photo pairs to the points visualiser API"
+files = "Save rendered photo pairs to disk"
