@@ -293,13 +293,20 @@ dependencies {
     def springBom = platform('org.springframework.boot:spring-boot-dependencies:4.2.0')
 
     apiImplementation springBom
-    apiImplementation 'org.springframework.boot:spring-boot-starter'
+    apiImplementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    apiImplementation 'org.springframework.boot:spring-boot-starter-websocket'
+    // bundles native libraries for Windows, Linux and macOS
+    apiImplementation 'org.openpnp:opencv:4.9.0-0'
 
     apiTestImplementation 'org.springframework.boot:spring-boot-starter-test'
+    apiTestImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
     apiTestRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+// Spring binds request parameters by the Java parameter names
+tasks.named('compileApiJava', JavaCompile) { options.compilerArgs << '-parameters' }
 
 tasks.named('test', Test) {
     useJUnitPlatform()
