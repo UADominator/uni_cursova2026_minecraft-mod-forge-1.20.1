@@ -1,0 +1,551 @@
+dev.dominator.points_visualiser.Client -> dev.dominator.points_visualiser.Client:
+# {"fileName":"Client.java","id":"sourceFile"}
+    13:13:void <init>() -> <init>
+    17:17:void onConstructModEvent(net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent) -> onConstructModEvent
+dev.dominator.points_visualiser.Server -> dev.dominator.points_visualiser.Server:
+# {"fileName":"Server.java","id":"sourceFile"}
+    16:16:void <init>() -> <init>
+    21:21:void onConstructModEvent(net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent) -> onConstructModEvent
+dev.dominator.points_visualiser.Server$ServerEvents -> dev.dominator.points_visualiser.Server$ServerEvents:
+# {"fileName":"Server.java","id":"sourceFile"}
+    27:27:void <init>() -> <init>
+    30:31:void onServerStartedEvent(net.minecraftforge.event.server.ServerStartedEvent) -> onServerStartedEvent
+    35:37:void onRegisterCommands(net.minecraftforge.event.RegisterCommandsEvent) -> onRegisterCommands
+    41:42:void tick(net.minecraftforge.event.TickEvent$ServerTickEvent) -> tick
+dev.dominator.points_visualiser.Shared -> dev.dominator.points_visualiser.Shared:
+# {"fileName":"Shared.java","id":"sourceFile"}
+    java.lang.String MODID -> MODID
+    org.apache.logging.log4j.Logger LOGGER -> LOGGER
+    14:16:void <init>() -> <init>
+    11:11:void <clinit>() -> <clinit>
+dev.dominator.points_visualiser.builder.PlyBuilder -> dev.dominator.points_visualiser.builder.PlyBuilder:
+# {"fileName":"PlyBuilder.java","id":"sourceFile"}
+    dev.dominator.points_visualiser.builder.PlyBuilder INSTANCE -> INSTANCE
+    int UPDATE_FLAG -> UPDATE_FLAG
+    int REMOVE_UPDATE_FLAG -> REMOVE_UPDATE_FLAG
+    net.minecraft.world.level.Level LEVEL -> LEVEL
+    java.util.concurrent.ConcurrentLinkedQueue batches -> batches
+    23:26:void <init>() -> <init>
+    29:34:void insertPly() -> insertPly
+    37:39:void placeBlock(dev.dominator.points_visualiser.model.Point) -> placeBlock
+    43:44:void addPoints(dev.dominator.points_visualiser.model.PointStorage) -> addPoints
+    14:21:void <clinit>() -> <clinit>
+dev.dominator.points_visualiser.color.ColorBehaviour -> dev.dominator.points_visualiser.color.ColorBehaviour:
+# {"fileName":"ColorBehaviour.java","id":"sourceFile"}
+    java.lang.String COLORS_RESOURCE -> COLORS_RESOURCE
+    java.util.Map colormap -> colormap
+    java.util.List palette -> palette
+    int[] lookup -> lookup
+    28:28:void <init>() -> <init>
+    34:48:void initColors() -> initColors
+    56:57:net.minecraft.world.level.block.state.BlockState getBlock(int) -> getBlock
+    61:62:net.minecraft.world.level.block.state.BlockState getRandomBlock(java.util.Collection) -> getRandomBlock
+    66:92:void buildLookup() -> buildLookup
+    95:104:double[] toLab(int) -> toLab
+    108:108:double lin(double) -> lin
+    112:112:double f(double) -> f
+    118:118:java.util.Collection getWhitelistedBlocks() -> getWhitelistedBlocks
+    30:30:java.util.Map getColormap() -> getColormap
+    69:71:void lambda$buildLookup$1(java.util.List,java.lang.Integer,java.util.Set) -> lambda$buildLookup$1
+    42:42:java.util.Set lambda$initColors$0(java.lang.Integer) -> lambda$initColors$0
+    31:52:void <clinit>() -> <clinit>
+dev.dominator.points_visualiser.commands.BuildPlyCommand -> dev.dominator.points_visualiser.commands.BuildPlyCommand:
+# {"fileName":"BuildPlyCommand.java","id":"sourceFile"}
+    java.lang.String MODELS_PATH -> MODELS_PATH
+    java.lang.String MODEL_EXTENSION -> MODEL_EXTENSION
+    18:18:void <init>() -> <init>
+    24:28:com.mojang.brigadier.builder.LiteralArgumentBuilder register() -> dDdOmMiNaToR
+    47:55:java.util.List getModelNames(net.minecraft.server.MinecraftServer) -> getModelNames
+    60:60:java.lang.String getName() -> getName
+    51:53:java.lang.String lambda$getModelNames$4(net.minecraft.resources.ResourceLocation) -> lambda$getModelNames$4
+    50:50:boolean lambda$getModelNames$3(net.minecraft.resources.ResourceLocation) -> lambda$getModelNames$3
+    48:48:boolean lambda$getModelNames$2(net.minecraft.resources.ResourceLocation) -> lambda$getModelNames$2
+    29:41:int lambda$register$1(com.mojang.brigadier.context.CommandContext) -> lambda$register$1
+    26:27:java.util.concurrent.CompletableFuture lambda$register$0(com.mojang.brigadier.context.CommandContext,com.mojang.brigadier.suggestion.SuggestionsBuilder) -> lambda$register$0
+dev.dominator.points_visualiser.commands.CleanupWorld -> dev.dominator.points_visualiser.commands.CleanupWorld:
+# {"fileName":"CleanupWorld.java","id":"sourceFile"}
+    int UPDATE_FLAGS -> UPDATE_FLAGS
+    16:16:void <init>() -> <init>
+    22:25:com.mojang.brigadier.builder.LiteralArgumentBuilder register() -> dDdOmMiNaToR
+    35:51:void cleanup(net.minecraft.server.level.ServerLevel,int) -> cleanup
+    55:55:java.lang.String getName() -> getName
+    49:49:boolean lambda$cleanup$3(net.minecraft.world.entity.Entity) -> lambda$cleanup$3
+    26:30:int lambda$register$2(com.mojang.brigadier.context.CommandContext) -> lambda$register$2
+    29:29:net.minecraft.network.chat.Component lambda$register$1(int) -> lambda$register$1
+    23:23:boolean lambda$register$0(net.minecraft.commands.CommandSourceStack) -> lambda$register$0
+dev.dominator.points_visualiser.math.PlyMath -> dev.dominator.points_visualiser.math.PlyMath:
+# {"fileName":"PlyMath.java","id":"sourceFile"}
+    3:3:void <init>() -> <init>
+    7:7:int packRGB(int,int,int) -> packRGB
+dev.dominator.points_visualiser.mixins.MixinBlockStateBase -> dev.dominator.points_visualiser.mixins.MixinBlockStateBase:
+# {"fileName":"MixinBlockStateBase.java","id":"sourceFile"}
+    14:14:void <init>() -> <init>
+    18:19:void onGetSignal(net.minecraft.world.level.BlockGetter,net.minecraft.core.BlockPos,net.minecraft.core.Direction,org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable) -> onGetSignal
+    23:24:void onGetDirectSignal(net.minecraft.world.level.BlockGetter,net.minecraft.core.BlockPos,net.minecraft.core.Direction,org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable) -> onGetDirectSignal
+dev.dominator.points_visualiser.mixins.MixinBlockStateTicks -> dev.dominator.points_visualiser.mixins.MixinBlockStateTicks:
+# {"fileName":"MixinBlockStateTicks.java","id":"sourceFile"}
+    13:13:void <init>() -> <init>
+    21:22:void onTick(net.minecraft.server.level.ServerLevel,net.minecraft.core.BlockPos,net.minecraft.util.RandomSource,org.spongepowered.asm.mixin.injection.callback.CallbackInfo) -> onTick
+    30:31:void onRandomTick(net.minecraft.server.level.ServerLevel,net.minecraft.core.BlockPos,net.minecraft.util.RandomSource,org.spongepowered.asm.mixin.injection.callback.CallbackInfo) -> onRandomTick
+dev.dominator.points_visualiser.mixins.MixinFallingBlock -> dev.dominator.points_visualiser.mixins.MixinFallingBlock:
+# {"fileName":"MixinFallingBlock.java","id":"sourceFile"}
+    14:14:void <init>() -> <init>
+    19:20:void onTick(net.minecraft.world.level.block.state.BlockState,net.minecraft.server.level.ServerLevel,net.minecraft.core.BlockPos,net.minecraft.util.RandomSource,org.spongepowered.asm.mixin.injection.callback.CallbackInfo) -> onTick
+dev.dominator.points_visualiser.mixins.MixinFluidState -> dev.dominator.points_visualiser.mixins.MixinFluidState:
+# {"fileName":"MixinFluidState.java","id":"sourceFile"}
+    14:14:void <init>() -> <init>
+    18:19:void onTick(net.minecraft.world.level.Level,net.minecraft.core.BlockPos,org.spongepowered.asm.mixin.injection.callback.CallbackInfo) -> onTick
+    23:24:void onRandomTick(net.minecraft.world.level.Level,net.minecraft.core.BlockPos,net.minecraft.util.RandomSource,org.spongepowered.asm.mixin.injection.callback.CallbackInfo) -> onRandomTick
+dev.dominator.points_visualiser.mixins.MixinTntBlock -> dev.dominator.points_visualiser.mixins.MixinTntBlock:
+# {"fileName":"MixinTntBlock.java","id":"sourceFile"}
+    14:14:void <init>() -> <init>
+    23:24:void onExplode(net.minecraft.world.level.Level,net.minecraft.core.BlockPos,net.minecraft.world.entity.LivingEntity,org.spongepowered.asm.mixin.injection.callback.CallbackInfo) -> onExplode
+    28:29:void onWasExploded(net.minecraft.world.level.Level,net.minecraft.core.BlockPos,net.minecraft.world.level.Explosion,org.spongepowered.asm.mixin.injection.callback.CallbackInfo) -> onWasExploded
+dev.dominator.points_visualiser.model.Point -> dev.dominator.points_visualiser.model.Point:
+# {"fileName":"Point.java","id":"sourceFile"}
+    float x -> x
+    float y -> y
+    float z -> z
+    int rgb -> rgb
+    18:21:dev.dominator.points_visualiser.model.Point scaleXYZ(float) -> scaleXYZ
+    25:28:dev.dominator.points_visualiser.model.Point floor() -> floor
+    32:32:net.minecraft.core.BlockPos toBlockPos() -> toBlockPos
+    36:36:net.minecraft.core.BlockPos toBlockPos(net.minecraft.core.Vec3i) -> toBlockPos
+    41:42:boolean equals(java.lang.Object) -> equals
+    47:49:int compare(float,float) -> compare
+    55:55:int hashCode() -> hashCode
+    11:11:void <init>(float,float,float,int) -> <init>
+    14:14:int getRgb() -> getRgb
+dev.dominator.points_visualiser.model.PointStorage -> dev.dominator.points_visualiser.model.PointStorage:
+# {"fileName":"PointStorage.java","id":"sourceFile"}
+    java.util.Set pointsCloud -> pointsCloud
+    float SCALE -> SCALE
+    14:17:void <init>() -> <init>
+    21:25:dev.dominator.points_visualiser.model.PointStorage of(java.util.Collection) -> of
+    33:41:void putPoints(java.util.Collection) -> putPoints
+    17:17:java.util.Set pointsCloud() -> pointsCloud
+    39:40:void lambda$putPoints$2(dev.dominator.points_visualiser.model.Point,dev.dominator.points_visualiser.model.PointStorage$ColorSum) -> lambda$putPoints$2
+    35:37:void lambda$putPoints$1(java.util.Map,dev.dominator.points_visualiser.model.Point) -> lambda$putPoints$1
+    36:36:dev.dominator.points_visualiser.model.PointStorage$ColorSum lambda$putPoints$0(dev.dominator.points_visualiser.model.Point) -> lambda$putPoints$0
+dev.dominator.points_visualiser.model.PointStorage$ColorSum -> dev.dominator.points_visualiser.model.PointStorage$ColorSum:
+# {"fileName":"PointStorage.java","id":"sourceFile"}
+    double r -> r
+    double g -> g
+    double b -> b
+    int count -> count
+    43:43:void <init>() -> <init>
+    48:52:void add(int) -> add
+    55:55:int average() -> average
+    59:60:int toSrgb(double) -> toSrgb
+dev.dominator.points_visualiser.temp.MeshGenerator -> dev.dominator.points_visualiser.temp.MeshGenerator:
+# {"fileName":"MeshGenerator.java","id":"sourceFile"}
+    21:21:void <init>() -> <init>
+    25:29:java.io.InputStream resourceLocationToStream(net.minecraft.resources.ResourceLocation) -> resourceLocationToStream
+    33:63:java.util.Collection generatePoints(net.minecraft.resources.ResourceLocation) -> generatePoints
+org.smurn.jply.AsciiElementReader -> org.smurn.jply.AsciiElementReader:
+# {"fileName":"AsciiElementReader.java","id":"sourceFile"}
+    org.smurn.jply.ElementType type -> type
+    java.io.BufferedReader reader -> reader
+    int count -> count
+    int nextRow -> nextRow
+    boolean closed -> closed
+    38:60:void <init>(org.smurn.jply.ElementType,int,java.io.BufferedReader) -> <init>
+    64:64:org.smurn.jply.ElementType getElementType() -> getElementType
+    69:112:org.smurn.jply.Element readElement() -> readElement
+    117:117:int getCount() -> getCount
+    124:132:void close() -> close
+    136:136:boolean isClosed() -> isClosed
+org.smurn.jply.BinaryElementReader -> org.smurn.jply.BinaryElementReader:
+# {"fileName":"BinaryElementReader.java","id":"sourceFile"}
+    org.smurn.jply.ElementType type -> type
+    org.smurn.jply.BinaryPlyInputStream stream -> stream
+    int count -> count
+    int nextRow -> nextRow
+    boolean closed -> closed
+    33:53:void <init>(org.smurn.jply.ElementType,int,org.smurn.jply.BinaryPlyInputStream) -> <init>
+    57:57:org.smurn.jply.ElementType getElementType() -> getElementType
+    62:62:int getCount() -> getCount
+    67:86:org.smurn.jply.Element readElement() -> readElement
+    96:96:double readProperty(org.smurn.jply.Property) -> readProperty
+    107:112:double[] readListProperty(org.smurn.jply.ListProperty) -> readListProperty
+    117:118:void close() -> close
+    122:122:boolean isClosed() -> isClosed
+org.smurn.jply.BinaryPlyInputStream -> org.smurn.jply.BinaryPlyInputStream:
+# {"fileName":"BinaryPlyInputStream.java","id":"sourceFile"}
+    java.nio.channels.ReadableByteChannel channel -> channel
+    java.nio.ByteBuffer buffer -> buffer
+    int BUFFER_SIZE -> BUFFER_SIZE
+    int[] $SWITCH_TABLE$org$smurn$jply$DataType -> $SWITCH_TABLE$org$smurn$jply$DataType
+    43:56:void <init>(java.nio.channels.ReadableByteChannel,java.nio.ByteOrder) -> <init>
+    66:95:double read(org.smurn.jply.DataType) -> read
+    108:115:void ensureAvailable(int) -> ensureAvailable
+    27:27:int[] $SWITCH_TABLE$org$smurn$jply$DataType() -> $SWITCH_TABLE$org$smurn$jply$DataType
+org.smurn.jply.DataType -> org.smurn.jply.DataType:
+# {"fileName":"DataType.java","id":"sourceFile"}
+    org.smurn.jply.DataType CHAR -> CHAR
+    org.smurn.jply.DataType UCHAR -> UCHAR
+    org.smurn.jply.DataType SHORT -> SHORT
+    org.smurn.jply.DataType USHORT -> USHORT
+    org.smurn.jply.DataType INT -> INT
+    org.smurn.jply.DataType UINT -> UINT
+    org.smurn.jply.DataType FLOAT -> FLOAT
+    org.smurn.jply.DataType DOUBLE -> DOUBLE
+    org.smurn.jply.DataType[] ENUM$VALUES -> ENUM$VALUES
+    21:38:void <clinit>() -> <clinit>
+    21:21:void <init>(java.lang.String,int) -> <init>
+    46:82:org.smurn.jply.DataType parse(java.lang.String) -> parse
+    1:1:org.smurn.jply.DataType[] values() -> values
+    1:1:org.smurn.jply.DataType valueOf(java.lang.String) -> valueOf
+org.smurn.jply.Element -> org.smurn.jply.Element:
+# {"fileName":"Element.java","id":"sourceFile"}
+    double[][] data -> data
+    org.smurn.jply.ElementType type -> type
+    java.util.Map propertyMap -> propertyMap
+    43:50:void <init>(double[][],org.smurn.jply.ElementType) -> <init>
+    57:69:void <init>(org.smurn.jply.ElementType) -> <init>
+    76:76:org.smurn.jply.ElementType getType() -> getType
+    91:103:int getInt(java.lang.String) -> getInt
+    118:130:double getDouble(java.lang.String) -> getDouble
+    144:156:int[] getIntList(java.lang.String) -> getIntList
+    170:178:double[] getDoubleList(java.lang.String) -> getDoubleList
+    194:210:void setDoubleList(java.lang.String,double[]) -> setDoubleList
+    222:231:void setDouble(java.lang.String,double) -> setDouble
+    245:264:void setIntList(java.lang.String,int[]) -> setIntList
+    276:285:void setInt(java.lang.String,int) -> setInt
+    289:293:org.smurn.jply.Element clone() -> clone
+    298:311:boolean equals(java.lang.Object) -> equals
+    324:346:boolean equals(org.smurn.jply.Element,double) -> equals
+    351:354:int hashCode() -> hashCode
+    359:377:java.lang.String toString() -> toString
+    1:1:java.lang.Object clone() -> clone
+org.smurn.jply.ElementReader -> org.smurn.jply.ElementReader:
+# {"fileName":"ElementReader.java","id":"sourceFile"}
+    org.smurn.jply.ElementType getElementType() -> getElementType
+    int getCount() -> getCount
+    org.smurn.jply.Element readElement() -> readElement
+    void close() -> close
+    boolean isClosed() -> isClosed
+org.smurn.jply.ElementType -> org.smurn.jply.ElementType:
+# {"fileName":"ElementType.java","id":"sourceFile"}
+    java.lang.String name -> name
+    java.util.List properties -> properties
+    java.util.Map propertyMap -> propertyMap
+    109:130:void <init>(java.lang.String,java.util.List) -> <init>
+    142:143:void <init>(java.lang.String,org.smurn.jply.Property[]) -> <init>
+    153:153:java.lang.String getName() -> getName
+    161:161:java.util.List getProperties() -> getProperties
+    170:170:java.util.Map getPropertyMap() -> getPropertyMap
+    215:236:org.smurn.jply.ElementType$HeaderEntry parse(java.lang.String) -> parse
+    241:241:java.lang.String toString() -> toString
+    246:259:boolean equals(java.lang.Object) -> equals
+    264:267:int hashCode() -> hashCode
+org.smurn.jply.ElementType$HeaderEntry -> org.smurn.jply.ElementType$HeaderEntry:
+# {"fileName":"ElementType.java","id":"sourceFile"}
+    java.lang.String name -> name
+    int count -> count
+    186:189:void <init>(java.lang.String,int) -> <init>
+    196:196:int getCount() -> getCount
+    204:204:java.lang.String getName() -> getName
+org.smurn.jply.Format -> org.smurn.jply.Format:
+# {"fileName":"Format.java","id":"sourceFile"}
+    org.smurn.jply.Format ASCII -> ASCII
+    org.smurn.jply.Format BINARY_LITTLE_ENDIAN -> BINARY_LITTLE_ENDIAN
+    org.smurn.jply.Format BINARY_BIG_ENDIAN -> BINARY_BIG_ENDIAN
+    org.smurn.jply.Format[] ENUM$VALUES -> ENUM$VALUES
+    24:31:void <clinit>() -> <clinit>
+    24:24:void <init>(java.lang.String,int) -> <init>
+    40:66:org.smurn.jply.Format parse(java.lang.String) -> parse
+    72:72:java.lang.String toString() -> toString
+    1:1:org.smurn.jply.Format[] values() -> values
+    1:1:org.smurn.jply.Format valueOf(java.lang.String) -> valueOf
+org.smurn.jply.ListProperty -> org.smurn.jply.ListProperty:
+# {"fileName":"ListProperty.java","id":"sourceFile"}
+    org.smurn.jply.DataType countType -> countType
+    47:52:void <init>(org.smurn.jply.DataType,java.lang.String,org.smurn.jply.DataType) -> <init>
+    59:59:org.smurn.jply.DataType getCountType() -> getCountType
+    69:102:org.smurn.jply.Property parse(java.lang.String) -> parse
+    107:107:java.lang.String toString() -> toString
+    112:125:boolean equals(java.lang.Object) -> equals
+    130:133:int hashCode() -> hashCode
+org.smurn.jply.PlyReader -> org.smurn.jply.PlyReader:
+# {"fileName":"PlyReader.java","id":"sourceFile"}
+    java.util.List getElementTypes() -> getElementTypes
+    int getElementCount(java.lang.String) -> getElementCount
+    org.smurn.jply.ElementReader nextElementReader() -> nextElementReader
+    java.util.List getRawHeaders() -> getRawHeaders
+    void close() -> close
+org.smurn.jply.PlyReaderFile -> org.smurn.jply.PlyReaderFile:
+# {"fileName":"PlyReaderFile.java","id":"sourceFile"}
+    java.util.List elements -> elements
+    java.util.Map elementCounts -> elementCounts
+    org.smurn.jply.Format format -> format
+    org.smurn.jply.BinaryPlyInputStream binaryStream -> binaryStream
+    java.io.PushbackInputStream inputStream -> inputStream
+    java.io.BufferedReader asciiReader -> asciiReader
+    int nextElement -> nextElement
+    org.smurn.jply.ElementReader currentReader -> currentReader
+    java.util.List rawHeaders -> rawHeaders
+    int[] $SWITCH_TABLE$org$smurn$jply$Format -> $SWITCH_TABLE$org$smurn$jply$Format
+    53:79:void <init>(java.io.File) -> <init>
+    88:89:void <init>(java.lang.String) -> <init>
+    53:103:void <init>(java.io.InputStream) -> <init>
+    112:202:void readHeader(java.io.PushbackInputStream) -> readHeader
+    213:213:java.util.List getElementTypes() -> getElementTypes
+    226:234:int getElementCount(java.lang.String) -> getElementCount
+    251:256:org.smurn.jply.ElementReader nextElementReader() -> nextElementReader
+    267:267:java.util.List getRawHeaders() -> getRawHeaders
+    276:280:void close() -> close
+    287:311:org.smurn.jply.ElementReader nextElementReaderInternal() -> nextElementReaderInternal
+    38:38:int[] $SWITCH_TABLE$org$smurn$jply$Format() -> $SWITCH_TABLE$org$smurn$jply$Format
+org.smurn.jply.Property -> org.smurn.jply.Property:
+# {"fileName":"Property.java","id":"sourceFile"}
+    java.lang.String name -> name
+    org.smurn.jply.DataType type -> type
+    50:59:void <init>(java.lang.String,org.smurn.jply.DataType) -> <init>
+    67:67:java.lang.String getName() -> getName
+    75:75:org.smurn.jply.DataType getType() -> getType
+    80:80:java.lang.String toString() -> toString
+    90:116:org.smurn.jply.Property parse(java.lang.String) -> parse
+    121:134:boolean equals(java.lang.Object) -> equals
+    139:142:int hashCode() -> hashCode
+org.smurn.jply.UnbufferedASCIIReader -> org.smurn.jply.UnbufferedASCIIReader:
+# {"fileName":"UnbufferedASCIIReader.java","id":"sourceFile"}
+    java.io.PushbackInputStream stream -> stream
+    39:44:void <init>(java.io.PushbackInputStream) -> <init>
+    53:77:java.lang.String readLine() -> readLine
+    82:82:int read() -> read
+    88:93:int read(char[],int,int) -> read
+    98:99:void close() -> close
+org.smurn.jply.package-info -> org.smurn.jply.package-info:
+# {"fileName":"package-info.java","id":"sourceFile"}
+org.smurn.jply.util.Axis -> org.smurn.jply.util.Axis:
+# {"fileName":"Axis.java","id":"sourceFile"}
+    org.smurn.jply.util.Axis X -> X
+    org.smurn.jply.util.Axis Y -> Y
+    org.smurn.jply.util.Axis Z -> Z
+    org.smurn.jply.util.Axis X_INVERTED -> X_INVERTED
+    org.smurn.jply.util.Axis Y_INVERTED -> Y_INVERTED
+    org.smurn.jply.util.Axis Z_INVERTED -> Z_INVERTED
+    org.smurn.jply.util.Axis[] ENUM$VALUES -> ENUM$VALUES
+    21:34:void <clinit>() -> <clinit>
+    21:21:void <init>(java.lang.String,int) -> <init>
+    1:1:org.smurn.jply.util.Axis[] values() -> values
+    1:1:org.smurn.jply.util.Axis valueOf(java.lang.String) -> valueOf
+org.smurn.jply.util.AxisShufflingVertexReader -> org.smurn.jply.util.AxisShufflingVertexReader:
+# {"fileName":"AxisShufflingVertexReader.java","id":"sourceFile"}
+    org.smurn.jply.ElementReader reader -> reader
+    org.smurn.jply.util.Axis xAxis -> xAxis
+    org.smurn.jply.util.Axis yAxis -> yAxis
+    org.smurn.jply.util.Axis zAxis -> zAxis
+    int[] $SWITCH_TABLE$org$smurn$jply$util$Axis -> $SWITCH_TABLE$org$smurn$jply$util$Axis
+    40:62:void <init>(org.smurn.jply.ElementReader,org.smurn.jply.util.Axis,org.smurn.jply.util.Axis,org.smurn.jply.util.Axis) -> <init>
+    66:66:org.smurn.jply.ElementType getElementType() -> getElementType
+    71:71:int getCount() -> getCount
+    76:89:org.smurn.jply.Element readElement() -> readElement
+    94:95:void close() -> close
+    99:99:boolean isClosed() -> isClosed
+    112:126:double getValue(double,double,double,org.smurn.jply.util.Axis) -> getValue
+    26:26:int[] $SWITCH_TABLE$org$smurn$jply$util$Axis() -> $SWITCH_TABLE$org$smurn$jply$util$Axis
+org.smurn.jply.util.BufferedElementReader -> org.smurn.jply.util.BufferedElementReader:
+# {"fileName":"BufferedElementReader.java","id":"sourceFile"}
+    org.smurn.jply.ElementReader reader -> reader
+    java.util.List buffer -> buffer
+    int nextElement -> nextElement
+    boolean closed -> closed
+    boolean sourceClosed -> sourceClosed
+    41:57:void <init>(org.smurn.jply.ElementReader) -> <init>
+    61:61:org.smurn.jply.ElementType getElementType() -> getElementType
+    66:69:int getCount() -> getCount
+    87:102:org.smurn.jply.Element readElement(int) -> readElement
+    107:124:org.smurn.jply.Element readElement() -> readElement
+    133:134:void reset() -> reset
+    144:148:org.smurn.jply.util.RandomElementReader duplicate() -> duplicate
+    212:223:void detach() -> detach
+    227:231:void close() -> close
+    235:235:boolean isClosed() -> isClosed
+org.smurn.jply.util.BufferedElementReader$1 -> org.smurn.jply.util.BufferedElementReader$1:
+# {"fileName":"BufferedElementReader.java","id":"sourceFile"}
+    boolean closed -> closed
+    int nextElement -> nextElement
+    org.smurn.jply.util.BufferedElementReader this$0 -> this$0
+    1:151:void <init>(org.smurn.jply.util.BufferedElementReader) -> <init>
+    155:158:org.smurn.jply.Element readElement(int) -> readElement
+    163:163:org.smurn.jply.ElementType getElementType() -> getElementType
+    168:168:int getCount() -> getCount
+    174:180:org.smurn.jply.Element readElement() -> readElement
+    185:186:void close() -> close
+    190:190:org.smurn.jply.util.RandomElementReader duplicate() -> duplicate
+    195:195:boolean isClosed() -> isClosed
+org.smurn.jply.util.NormalGenerator -> org.smurn.jply.util.NormalGenerator:
+# {"fileName":"NormalGenerator.java","id":"sourceFile"}
+    double EPSILON -> EPSILON
+    boolean counterClockwise -> counterClockwise
+    38:41:void <init>() -> <init>
+    49:49:boolean isCounterClockwise() -> isCounterClockwise
+    58:59:void setCounterClockwise(boolean) -> setCounterClockwise
+    82:132:void generateNormals(org.smurn.jply.util.RandomElementReader,org.smurn.jply.ElementReader) -> generateNormals
+    139:151:void normalize(org.smurn.jply.Element) -> normalize
+    162:186:void accumulateNormals(org.smurn.jply.util.RandomElementReader,org.smurn.jply.Element) -> accumulateNormals
+    197:242:void accumulateNormal(org.smurn.jply.Element,org.smurn.jply.Element,org.smurn.jply.Element) -> accumulateNormal
+org.smurn.jply.util.NormalMode -> org.smurn.jply.util.NormalMode:
+# {"fileName":"NormalMode.java","id":"sourceFile"}
+    org.smurn.jply.util.NormalMode PASS_THROUGH -> PASS_THROUGH
+    org.smurn.jply.util.NormalMode ADD_NORMALS_CCW -> ADD_NORMALS_CCW
+    org.smurn.jply.util.NormalMode ADD_NORMALS_CW -> ADD_NORMALS_CW
+    org.smurn.jply.util.NormalMode[] ENUM$VALUES -> ENUM$VALUES
+    21:45:void <clinit>() -> <clinit>
+    21:21:void <init>(java.lang.String,int) -> <init>
+    1:1:org.smurn.jply.util.NormalMode[] values() -> values
+    1:1:org.smurn.jply.util.NormalMode valueOf(java.lang.String) -> valueOf
+org.smurn.jply.util.NormalizingPlyReader -> org.smurn.jply.util.NormalizingPlyReader:
+# {"fileName":"NormalizingPlyReader.java","id":"sourceFile"}
+    org.smurn.jply.util.RandomPlyReader plyReader -> plyReader
+    org.smurn.jply.util.NormalMode normalMode -> normalMode
+    org.smurn.jply.util.TexGenStrategy texGenStrategy -> texGenStrategy
+    boolean generateNormals -> generateNormals
+    java.util.List elementTypes -> elementTypes
+    int[] $SWITCH_TABLE$org$smurn$jply$util$TextureMode -> $SWITCH_TABLE$org$smurn$jply$util$TextureMode
+    60:62:void <init>(org.smurn.jply.PlyReader,org.smurn.jply.util.TesselationMode,org.smurn.jply.util.NormalMode,org.smurn.jply.util.TextureMode) -> <init>
+    74:255:void <init>(org.smurn.jply.PlyReader,org.smurn.jply.util.TesselationMode,org.smurn.jply.util.NormalMode,org.smurn.jply.util.TextureMode,org.smurn.jply.util.Axis,org.smurn.jply.util.Axis,org.smurn.jply.util.Axis) -> <init>
+    263:291:org.smurn.jply.ElementType addNormalProps(org.smurn.jply.ElementType) -> addNormalProps
+    300:322:org.smurn.jply.ElementType addTextureProps(org.smurn.jply.ElementType) -> addTextureProps
+    334:334:java.util.List getElementTypes() -> getElementTypes
+    347:347:int getElementCount(java.lang.String) -> getElementCount
+    363:403:org.smurn.jply.ElementReader nextElementReader() -> nextElementReader
+    408:408:java.util.List getRawHeaders() -> getRawHeaders
+    417:418:void close() -> close
+    38:38:int[] $SWITCH_TABLE$org$smurn$jply$util$TextureMode() -> $SWITCH_TABLE$org$smurn$jply$util$TextureMode
+org.smurn.jply.util.NormalizingPlyReader$1 -> org.smurn.jply.util.NormalizingPlyReader$1:
+# {"fileName":"NormalizingPlyReader.java","id":"sourceFile"}
+    org.smurn.jply.util.NormalizingPlyReader this$0 -> this$0
+    org.smurn.jply.ElementType val$renamedFaceType -> val$renamedFaceType
+    java.util.Map val$sourceNameMap -> val$sourceNameMap
+    org.smurn.jply.util.TesselationMode val$tesselationMode -> val$tesselationMode
+    1:179:void <init>(org.smurn.jply.util.NormalizingPlyReader,org.smurn.jply.ElementType,org.smurn.jply.ElementType,org.smurn.jply.ElementType,java.util.Map,org.smurn.jply.util.TesselationMode) -> <init>
+    184:192:org.smurn.jply.ElementReader wrap(org.smurn.jply.ElementReader) -> wrap
+org.smurn.jply.util.NormalizingPlyReader$2 -> org.smurn.jply.util.NormalizingPlyReader$2:
+# {"fileName":"NormalizingPlyReader.java","id":"sourceFile"}
+    org.smurn.jply.util.NormalizingPlyReader this$0 -> this$0
+    boolean val$shuffleAxes -> val$shuffleAxes
+    org.smurn.jply.util.Axis val$x -> val$x
+    org.smurn.jply.util.Axis val$y -> val$y
+    org.smurn.jply.util.Axis val$z -> val$z
+    org.smurn.jply.ElementType val$unwrappedVertexType -> val$unwrappedVertexType
+    org.smurn.jply.ElementType val$wrappedVertexType -> val$wrappedVertexType
+    1:224:void <init>(org.smurn.jply.util.NormalizingPlyReader,org.smurn.jply.ElementType,org.smurn.jply.ElementType,boolean,org.smurn.jply.util.Axis,org.smurn.jply.util.Axis,org.smurn.jply.util.Axis,org.smurn.jply.ElementType,org.smurn.jply.ElementType) -> <init>
+    229:238:org.smurn.jply.ElementReader wrap(org.smurn.jply.ElementReader) -> wrap
+org.smurn.jply.util.PlanarTexGenStrategy -> org.smurn.jply.util.PlanarTexGenStrategy:
+# {"fileName":"PlanarTexGenStrategy.java","id":"sourceFile"}
+    org.smurn.jply.util.Axis uAxis -> uAxis
+    org.smurn.jply.util.Axis vAxis -> vAxis
+    int[] $SWITCH_TABLE$org$smurn$jply$util$Axis -> $SWITCH_TABLE$org$smurn$jply$util$Axis
+    36:45:void <init>(org.smurn.jply.util.Axis,org.smurn.jply.util.Axis) -> <init>
+    50:93:void generateCoordinates(org.smurn.jply.Element,org.smurn.jply.util.RectBounds) -> generateCoordinates
+    24:24:int[] $SWITCH_TABLE$org$smurn$jply$util$Axis() -> $SWITCH_TABLE$org$smurn$jply$util$Axis
+org.smurn.jply.util.RandomElementReader -> org.smurn.jply.util.RandomElementReader:
+# {"fileName":"RandomElementReader.java","id":"sourceFile"}
+    org.smurn.jply.Element readElement(int) -> readElement
+    org.smurn.jply.util.RandomElementReader duplicate() -> duplicate
+org.smurn.jply.util.RandomPlyReader -> org.smurn.jply.util.RandomPlyReader:
+# {"fileName":"RandomPlyReader.java","id":"sourceFile"}
+    org.smurn.jply.PlyReader reader -> reader
+    java.util.Map buffer -> buffer
+    int nextType -> nextType
+    boolean closed -> closed
+    34:50:void <init>(org.smurn.jply.PlyReader) -> <init>
+    54:54:java.util.List getElementTypes() -> getElementTypes
+    60:62:int getElementCount(java.lang.String) -> getElementCount
+    78:93:org.smurn.jply.util.RandomElementReader getElementReader(java.lang.String) -> getElementReader
+    98:105:org.smurn.jply.util.RandomElementReader nextElementReader() -> nextElementReader
+    110:110:java.util.List getRawHeaders() -> getRawHeaders
+    115:117:void close() -> close
+    1:1:org.smurn.jply.ElementReader nextElementReader() -> nextElementReader
+org.smurn.jply.util.RectBounds -> org.smurn.jply.util.RectBounds:
+# {"fileName":"RectBounds.java","id":"sourceFile"}
+    double minX -> minX
+    double maxX -> maxX
+    double minY -> minY
+    double maxY -> maxY
+    double minZ -> minZ
+    double maxZ -> maxZ
+    39:47:void <init>(double,double,double,double,double,double) -> <init>
+    53:60:void <init>() -> <init>
+    71:77:void addPoint(double,double,double) -> addPoint
+    84:84:double getMaxX() -> getMaxX
+    92:92:double getMaxY() -> getMaxY
+    100:100:double getMaxZ() -> getMaxZ
+    108:108:double getMinX() -> getMinX
+    116:116:double getMinY() -> getMinY
+    124:124:double getMinZ() -> getMinZ
+org.smurn.jply.util.TesselationMode -> org.smurn.jply.util.TesselationMode:
+# {"fileName":"TesselationMode.java","id":"sourceFile"}
+    org.smurn.jply.util.TesselationMode PASS_THROUGH -> PASS_THROUGH
+    org.smurn.jply.util.TesselationMode TRIANGLES -> TRIANGLES
+    org.smurn.jply.util.TesselationMode[] ENUM$VALUES -> ENUM$VALUES
+    21:32:void <clinit>() -> <clinit>
+    21:21:void <init>(java.lang.String,int) -> <init>
+    1:1:org.smurn.jply.util.TesselationMode[] values() -> values
+    1:1:org.smurn.jply.util.TesselationMode valueOf(java.lang.String) -> valueOf
+org.smurn.jply.util.TexGenStrategy -> org.smurn.jply.util.TexGenStrategy:
+# {"fileName":"TexGenStrategy.java","id":"sourceFile"}
+    void generateCoordinates(org.smurn.jply.Element,org.smurn.jply.util.RectBounds) -> generateCoordinates
+org.smurn.jply.util.TextureMode -> org.smurn.jply.util.TextureMode:
+# {"fileName":"TextureMode.java","id":"sourceFile"}
+    org.smurn.jply.util.TextureMode PASS_THROUGH -> PASS_THROUGH
+    org.smurn.jply.util.TextureMode XY -> XY
+    org.smurn.jply.util.TextureMode XZ -> XZ
+    org.smurn.jply.util.TextureMode YZ -> YZ
+    org.smurn.jply.util.TextureMode[] ENUM$VALUES -> ENUM$VALUES
+    22:55:void <clinit>() -> <clinit>
+    22:22:void <init>(java.lang.String,int) -> <init>
+    1:1:org.smurn.jply.util.TextureMode[] values() -> values
+    1:1:org.smurn.jply.util.TextureMode valueOf(java.lang.String) -> valueOf
+org.smurn.jply.util.TriangulatingFaceReader -> org.smurn.jply.util.TriangulatingFaceReader:
+# {"fileName":"TriangulatingFaceReader.java","id":"sourceFile"}
+    org.smurn.jply.ElementReader reader -> reader
+    java.util.List elementQueue -> elementQueue
+    boolean closed -> closed
+    40:71:void <init>(org.smurn.jply.ElementReader) -> <init>
+    75:75:org.smurn.jply.ElementType getElementType() -> getElementType
+    80:80:int getCount() -> getCount
+    85:110:org.smurn.jply.Element readElement() -> readElement
+    115:117:void close() -> close
+    121:121:boolean isClosed() -> isClosed
+org.smurn.jply.util.TypeChangingElementReader -> org.smurn.jply.util.TypeChangingElementReader:
+# {"fileName":"TypeChangingElementReader.java","id":"sourceFile"}
+    org.smurn.jply.ElementReader reader -> reader
+    org.smurn.jply.ElementType targetType -> targetType
+    java.util.List sharedPropertiesNoList -> sharedPropertiesNoList
+    java.util.List sharedPropertiesList -> sharedPropertiesList
+    java.util.Map propertyNameMap -> propertyNameMap
+    76:77:void <init>(org.smurn.jply.ElementReader,org.smurn.jply.ElementType) -> <init>
+    89:131:void <init>(org.smurn.jply.ElementReader,org.smurn.jply.ElementType,java.util.Map) -> <init>
+    139:142:java.lang.String getSourceName(java.lang.String) -> getSourceName
+    148:148:org.smurn.jply.ElementType getElementType() -> getElementType
+    153:153:int getCount() -> getCount
+    158:174:org.smurn.jply.Element readElement() -> readElement
+    179:180:void close() -> close
+    184:184:boolean isClosed() -> isClosed
+org.smurn.jply.util.WrappingPlyReader -> org.smurn.jply.util.WrappingPlyReader:
+# {"fileName":"WrappingPlyReader.java","id":"sourceFile"}
+    org.smurn.jply.PlyReader reader -> reader
+    java.util.Map unwrappedMap -> unwrappedMap
+    java.util.Map wrappedMap -> wrappedMap
+    java.util.List elementTypes -> elementTypes
+    91:92:void <init>(org.smurn.jply.PlyReader,org.smurn.jply.util.WrappingPlyReader$WrapperFactory[]) -> <init>
+    101:133:void <init>(org.smurn.jply.PlyReader,java.lang.Iterable) -> <init>
+    137:137:java.util.List getElementTypes() -> getElementTypes
+    152:153:int getElementCount(java.lang.String) -> getElementCount
+    158:167:org.smurn.jply.ElementReader nextElementReader() -> nextElementReader
+    173:173:java.util.List getRawHeaders() -> getRawHeaders
+    178:179:void close() -> close
+org.smurn.jply.util.WrappingPlyReader$WrapperFactory -> org.smurn.jply.util.WrappingPlyReader$WrapperFactory:
+# {"fileName":"WrappingPlyReader.java","id":"sourceFile"}
+    org.smurn.jply.ElementType unwrappedType -> unwrappedType
+    org.smurn.jply.ElementType wrappedType -> wrappedType
+    52:56:void <init>(org.smurn.jply.ElementType,org.smurn.jply.ElementType) -> <init>
+    63:63:org.smurn.jply.ElementType getUnwrappedType() -> getUnwrappedType
+    71:71:org.smurn.jply.ElementType getWrappedType() -> getWrappedType
+    org.smurn.jply.ElementReader wrap(org.smurn.jply.ElementReader) -> wrap
+org.smurn.jply.util.package-info -> org.smurn.jply.util.package-info:
+# {"fileName":"package-info.java","id":"sourceFile"}

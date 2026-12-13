@@ -6,6 +6,7 @@ plugins {
     id 'org.parchmentmc.librarian.forgegradle' version '1.+'
     id 'org.spongepowered.mixin' version '0.7-SNAPSHOT'
     id 'com.gradleup.shadow' version '9.1.0'
+    id 'dev.dominator.obf' version '1.+'
 }
 
 import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
@@ -275,10 +276,10 @@ dependencies {
 
     serverCompileOnly libs.luckperms.api
 
-    compileOnly fg.deobf(group: "dev.dominator", name: "Dominator-Library", version: domilib_version, classifier: "common")
-    clientImplementation fg.deobf(group: "dev.dominator", name: "Dominator-Library", version: domilib_version, classifier: "client")
-    serverImplementation fg.deobf(group: "dev.dominator", name: "Dominator-Library", version: domilib_version, classifier: "server")
-    testImplementation fg.deobf(group: "dev.dominator", name: "Dominator-Library", version: domilib_version, classifier: "compound")
+    compileOnly fg.deobf(domiObf.deobf("dev.dominator:Dominator-Library:${domilib_version}:common"))
+    clientImplementation fg.deobf(domiObf.deobf("dev.dominator:Dominator-Library:${domilib_version}:client"))
+    serverImplementation fg.deobf(domiObf.deobf("dev.dominator:Dominator-Library:${domilib_version}:server"))
+    testImplementation fg.deobf(domiObf.deobf("dev.dominator:Dominator-Library:${domilib_version}:compound"))
 
     implementation fg.deobf('mezz.jei:jei-1.20.1-forge:15.21.0.148')
 
@@ -447,8 +448,23 @@ reobf {
     }
 }
 
+// Own code stays readable. The obf pass still runs: it remaps the calls into domilib to its obfuscated names.
+domiObf {
+    repackage = "${mod_group_id}.${mod_id}"
+    mappingFile = file('obf/mapping.txt')
+    authoritativeJar = 'compoundJar'
+    jars 'clientJar', 'serverJar', 'compoundJar', 'sharedJar'
+
+    keep "class ${mod_group_id}.${mod_id}.mixins.** { *; }"
+    keep '@**.ConfigSerializable class * { *; }'
+    keepMembers '@dev.dominator.domilib.common.Persisted class * { *; }'
+
+    keep "class ${mod_group_id}.${mod_id}.** { *; }"
+    keep "class org.smurn.jply.** { *; }"
+}
+
 tasks.named('build') {
-    dependsOn 'clientJar', 'serverJar', 'compoundJar', 'sharedJar'
+    dependsOn 'obfClientJar', 'obfServerJar', 'obfCompoundJar', 'obfSharedJar'
 }
 
 afterEvaluate {
@@ -468,6 +484,11 @@ publishing {
             version = mod_version
 
             modJarTasks.each { artifact tasks.named(it) }
+
+            artifact(file('obf/mapping.txt')) {
+                classifier = 'mappings'
+                extension = 'txt'
+            }
 
             pom {
                 name = mod_name
@@ -496,7 +517,7 @@ publishing {
 }
 
 tasks.withType(AbstractPublishToMaven).configureEach {
-    dependsOn modJarTasks.collect { "reobf${it.capitalize()}" }
+    dependsOn modJarTasks.collect { "obf${it.capitalize()}" }
 }
 
 // GameTestMain swallows a mod loading failure and still exits 0, so the run can report success

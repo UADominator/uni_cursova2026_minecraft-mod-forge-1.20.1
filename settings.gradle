@@ -1,7 +1,9 @@
 pluginManagement {
     repositories {
+        mavenLocal()
         gradlePluginPortal()
         mavenCentral()
+        maven { url 'https://gitlab.com/api/v4/projects/90240402/packages/maven' }
         maven {
             name = 'MinecraftForge'
             url = 'https://maven.minecraftforge.net/'
