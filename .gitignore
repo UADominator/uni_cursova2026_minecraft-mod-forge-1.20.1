@@ -115,6 +115,7 @@ gradle-app.setting
 run/
 runServer/
 runGameTest/
+runData/
 runs/
 
 # Auto accept eula

@@ -1,6 +1,7 @@
-package dev.dominator.points_visualiser.tests;
+package dev.dominator.points_visualiser.tests.features.color;
 
 import dev.dominator.points_visualiser.color.ColorBehaviour;
+import dev.dominator.points_visualiser.tests.support.MinecraftBootstrap;
 import net.minecraft.world.level.block.state.BlockState;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;

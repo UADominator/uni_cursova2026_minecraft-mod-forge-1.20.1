@@ -143,6 +143,19 @@ minecraft {
             workingDirectory project.file('run')
 
             arg "-mixin.config=${serverMixinConfig}"
+            arg "-mixin.config=${mod_id}.test.mixins.json"
+
+            // ./gradlew runTest -Pscenarios=name[:arg...][,name...] -PautoExit [-PquickWorld="New World"]
+            if (project.hasProperty('scenarios')) {
+                property "${mod_id}.scenarios".toString(), project.property('scenarios')
+            }
+            if (project.hasProperty('autoExit')) {
+                property "${mod_id}.scenarios.autoExit".toString(), 'true'
+            }
+            if (project.hasProperty('quickWorld')) {
+                args '--quickPlaySingleplayer', project.property('quickWorld')
+                property "${mod_id}.scenarios.quickWorld".toString(), project.property('quickWorld')
+            }
 
             mods {
                 "${mod_id}" {
@@ -534,5 +547,74 @@ tasks.configureEach { task ->
             throw new GradleException('runGameTestServer ran no tests - the server never reached ' +
                 'them. Check the log above for mod loading or mixin failures.')
         }
+    }
+}
+
+// An unattended scenario run ends with mc.stop(), which always exits 0. The result files decide.
+tasks.configureEach { task ->
+    if (task.name != 'runTest' || !project.hasProperty('scenarios') || !project.hasProperty('autoExit')) {
+        return
+    }
+    def names = project.property('scenarios').toString().split(',')*.trim().findAll { it }.collect { it.split(':')[0] }
+    task.doLast {
+        // One line per run of a name. "PASS; cleanup failed: ..." is not a pass.
+        def failed = names.countBy { it }.findAll { name, runs ->
+            def result = file("run/scenario-results/${name}.txt")
+            def lines = result.exists() ? result.readLines().findAll { it } : []
+            lines.size() != runs || lines.any { it != 'PASS' }
+        }.keySet()
+        if (failed) {
+            throw new GradleException("Scenarios did not pass: ${failed}. See run/scenario-results and the log above.")
+        }
+    }
+}
+
+// A scenario run hides the window (HiddenWindowMixin). That needs Forge's early window off, and
+// fml.toml has no override, so the run switches it off and puts the user's file back afterwards.
+// The backup also heals a run that was killed before it could restore.
+def fmlConfig = file('run/config/fml.toml')
+def fmlBackup = file('run/config/fml.toml.scenarios-backup')
+def earlyWindowPattern = /(?m)^earlyWindowControl\s*=.*$/
+// Puts back only the line the run changed, so edits made to fml.toml after a killed run survive.
+def restoreFmlConfig = {
+    if (!fmlBackup.exists()) {
+        return
+    }
+    if (fmlConfig.exists()) {
+        def original = fmlBackup.text =~ earlyWindowPattern
+        def text = fmlConfig.text
+        fmlConfig.text = original.find()
+            ? text.replaceAll(earlyWindowPattern, java.util.regex.Matcher.quoteReplacement(original.group()))
+            : text.replaceAll(/(?m)^earlyWindowControl\s*=.*(\r?\n)?/, '')
+    }
+    fmlBackup.delete()
+}
+
+tasks.register('restoreFmlConfig') {
+    doLast { restoreFmlConfig() }
+}
+
+tasks.configureEach { task ->
+    if (task.name != 'runClient' && task.name != 'runTest') {
+        return
+    }
+    def scenarioRun = task.name == 'runTest' && project.hasProperty('scenarios')
+    if (scenarioRun) {
+        task.finalizedBy 'restoreFmlConfig'
+    }
+    // One action: doFirst prepends, so separate actions would run in reverse order.
+    task.doFirst {
+        restoreFmlConfig()
+        if (!scenarioRun) {
+            return
+        }
+        fmlConfig.parentFile.mkdirs()
+        fmlBackup.text = fmlConfig.exists() ? fmlConfig.text : ''
+        def text = fmlConfig.exists() ? fmlConfig.text : ''
+        def line = 'earlyWindowControl = false'
+        def separator = text.isEmpty() || text.endsWith('\n') ? '' : System.lineSeparator()
+        fmlConfig.text = text =~ earlyWindowPattern
+            ? text.replaceAll(earlyWindowPattern, line)
+            : text + separator + line + System.lineSeparator()
     }
 }

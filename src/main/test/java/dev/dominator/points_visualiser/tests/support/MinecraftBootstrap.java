@@ -1,4 +1,4 @@
-package dev.dominator.points_visualiser.tests;
+package dev.dominator.points_visualiser.tests.support;
 
 import net.minecraft.SharedConstants;
 import net.minecraft.core.registries.BuiltInRegistries;

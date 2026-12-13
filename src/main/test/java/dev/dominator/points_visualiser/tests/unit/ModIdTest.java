@@ -1,4 +1,4 @@
-package dev.dominator.points_visualiser.tests;
+package dev.dominator.points_visualiser.tests.unit;
 
 import dev.dominator.points_visualiser.Shared;
 import org.junit.jupiter.api.Assertions;

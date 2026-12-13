@@ -31,7 +31,7 @@ public class GameTestReport {
 			report.getAbsoluteFile().getParentFile().mkdirs();
 			GlobalTestReporter.replaceWith(new JUnitLikeTestReporter(report));
 		} catch (Exception failure) {
-			// The exit code is authoritative, so a missing report must not fail the run.
+			// Tests still run; runGameTestServer then fails on the missing report.
 			Shared.LOGGER.error("Could not install the JUnit XML game test reporter", failure);
 		}
 	}

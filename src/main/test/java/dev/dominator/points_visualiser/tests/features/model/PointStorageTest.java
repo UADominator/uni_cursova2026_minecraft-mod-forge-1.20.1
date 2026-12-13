@@ -1,7 +1,8 @@
-package dev.dominator.points_visualiser.tests;
+package dev.dominator.points_visualiser.tests.features.model;
 
 import dev.dominator.points_visualiser.model.Point;
 import dev.dominator.points_visualiser.model.PointStorage;
+import dev.dominator.points_visualiser.tests.support.MinecraftBootstrap;
 import net.minecraft.core.BlockPos;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
